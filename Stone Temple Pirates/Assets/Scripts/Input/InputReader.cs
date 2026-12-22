@@ -10,6 +10,7 @@ namespace STP.Input
         // Temple
         public event UnityAction<float> moveCharacterEvent;
         public event UnityAction<bool> stonePowerActivatedEvent;
+        public event UnityAction<Vector2> stonePowerAimEvent;
 
         private InputActions inputActions;
 
@@ -45,6 +46,14 @@ namespace STP.Input
                 stonePowerActivatedEvent?.Invoke(true);
             if (context.phase == InputActionPhase.Canceled)
                 stonePowerActivatedEvent?.Invoke(false);
+        }
+
+        public void OnAimStonePower(InputAction.CallbackContext context)
+        {
+            if (stonePowerAimEvent != null)
+            {
+                stonePowerAimEvent?.Invoke(context.ReadValue<Vector2>());
+            }
         }
 
         // Enable/Disable
