@@ -9,8 +9,8 @@ namespace STP.Input
     {
         // Temple
         public event UnityAction<float> moveCharacterEvent;
-        public event UnityAction<bool> stonePowerActivatedEvent;
-        public event UnityAction<Vector2> stonePowerAimEvent;
+        public event UnityAction<bool> activateStonePowerEvent;
+        public event UnityAction<Vector2> aimStonePowerEvent;
 
         private InputActions inputActions;
 
@@ -43,16 +43,16 @@ namespace STP.Input
         public void OnActivateStonePower(InputAction.CallbackContext context)
         {
             if (context.phase == InputActionPhase.Started)
-                stonePowerActivatedEvent?.Invoke(true);
+                activateStonePowerEvent?.Invoke(true);
             if (context.phase == InputActionPhase.Canceled)
-                stonePowerActivatedEvent?.Invoke(false);
+                activateStonePowerEvent?.Invoke(false);
         }
 
         public void OnAimStonePower(InputAction.CallbackContext context)
         {
-            if (stonePowerAimEvent != null)
+            if (aimStonePowerEvent != null)
             {
-                stonePowerAimEvent?.Invoke(context.ReadValue<Vector2>());
+                aimStonePowerEvent?.Invoke(context.ReadValue<Vector2>());
             }
         }
 

@@ -1,6 +1,5 @@
 using UnityEngine;
 using STP.Input;
-using UnityEngine.Animations;
 
 public class Player : MonoBehaviour
 {
@@ -26,14 +25,14 @@ public class Player : MonoBehaviour
 
     private void OnEnable() {
         inputReader.moveCharacterEvent += OnMove;
-        inputReader.stonePowerActivatedEvent += OnStonePowerActivated;
-        inputReader.stonePowerAimEvent += OnStonePowerAim;
+        inputReader.activateStonePowerEvent += OnActivateStonePower;
+        inputReader.aimStonePowerEvent += OnAimStonePower;
     }
 
     private void OnDisable() {
         inputReader.moveCharacterEvent -= OnMove;
-        inputReader.stonePowerActivatedEvent -= OnStonePowerActivated;
-        inputReader.stonePowerAimEvent -= OnStonePowerAim;
+        inputReader.activateStonePowerEvent -= OnActivateStonePower;
+        inputReader.aimStonePowerEvent -= OnAimStonePower;
     }
 
     private void Update() {
@@ -48,7 +47,7 @@ public class Player : MonoBehaviour
         this.moveInput = moveInput;
     }
 
-    private void OnStonePowerActivated(bool active) {
+    private void OnActivateStonePower(bool active) {
         aimSprite.GetComponent<SpriteRenderer>().enabled = active;
 
         if (active) {
@@ -59,7 +58,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void OnStonePowerAim(Vector2 aimInput) {
+    private void OnAimStonePower(Vector2 aimInput) {
         this.aimInput = aimInput;
     }
 
