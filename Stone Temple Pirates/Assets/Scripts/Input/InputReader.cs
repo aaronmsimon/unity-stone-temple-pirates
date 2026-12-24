@@ -9,8 +9,9 @@ namespace STP.Input
     {
         // Temple
         public event UnityAction<float> moveCharacterEvent;
-        public event UnityAction<bool> activateStonePowerEvent;
-        public event UnityAction<Vector2> aimStonePowerEvent;
+        public event UnityAction<bool> aimStonePowerEvent;
+        public event UnityAction<Vector2> moveAimReticleEvent;
+        public event UnityAction activateStonePowerEvent;
 
         private InputActions inputActions;
 
@@ -40,20 +41,26 @@ namespace STP.Input
         	}
         }
 
-        public void OnActivateStonePower(InputAction.CallbackContext context)
-        {
-            if (context.phase == InputActionPhase.Started)
-                activateStonePowerEvent?.Invoke(true);
-            if (context.phase == InputActionPhase.Canceled)
-                activateStonePowerEvent?.Invoke(false);
-        }
-
         public void OnAimStonePower(InputAction.CallbackContext context)
         {
-            if (aimStonePowerEvent != null)
+            if (context.phase == InputActionPhase.Started)
+                aimStonePowerEvent?.Invoke(true);
+            if (context.phase == InputActionPhase.Canceled)
+                aimStonePowerEvent?.Invoke(false);
+        }
+
+        public void OnMoveAimReticle(InputAction.CallbackContext context)
+        {
+            if (moveAimReticleEvent != null)
             {
-                aimStonePowerEvent?.Invoke(context.ReadValue<Vector2>());
+                moveAimReticleEvent?.Invoke(context.ReadValue<Vector2>());
             }
+        }
+
+        public void OnActivateStonePower(InputAction.CallbackContext context)
+        {
+            if (context.phase == InputActionPhase.Performed)
+                activateStonePowerEvent?.Invoke();
         }
 
         // Enable/Disable

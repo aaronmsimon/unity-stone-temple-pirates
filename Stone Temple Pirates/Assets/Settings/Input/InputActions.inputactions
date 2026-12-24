@@ -16,7 +16,7 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "ActivateStonePower",
+                    "name": "AimStonePower",
                     "type": "Button",
                     "id": "c8de3230-9e4b-48c9-8b23-d454862a6330",
                     "expectedControlType": "",
@@ -25,13 +25,22 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "AimStonePower",
+                    "name": "MoveAimReticle",
                     "type": "Value",
                     "id": "deed58f0-0494-4a12-95d7-e3b2b3a42ef7",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "ActivateStonePower",
+                    "type": "Button",
+                    "id": "0e6c1aea-9e91-4f40-ae19-09ba044f2639",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -141,7 +150,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "ActivateStonePower",
+                    "action": "AimStonePower",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -152,7 +161,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard",
-                    "action": "ActivateStonePower",
+                    "action": "AimStonePower",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -163,7 +172,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AimStonePower",
+                    "action": "MoveAimReticle",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -174,7 +183,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AimStonePower",
+                    "action": "MoveAimReticle",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -185,7 +194,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AimStonePower",
+                    "action": "MoveAimReticle",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -196,7 +205,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AimStonePower",
+                    "action": "MoveAimReticle",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -207,9 +216,31 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AimStonePower",
+                    "action": "MoveAimReticle",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "bc6c91e3-d185-46b3-b57d-aa672c384b51",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ActivateStonePower",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "25c7acf7-6049-4f67-b587-0baed523e1f1",
+                    "path": "<Keyboard>/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ActivateStonePower",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }

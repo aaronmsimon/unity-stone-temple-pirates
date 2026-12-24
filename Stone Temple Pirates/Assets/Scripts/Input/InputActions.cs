@@ -102,7 +102,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
-                    ""name"": ""ActivateStonePower"",
+                    ""name"": ""AimStonePower"",
                     ""type"": ""Button"",
                     ""id"": ""c8de3230-9e4b-48c9-8b23-d454862a6330"",
                     ""expectedControlType"": """",
@@ -111,13 +111,22 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""AimStonePower"",
+                    ""name"": ""MoveAimReticle"",
                     ""type"": ""Value"",
                     ""id"": ""deed58f0-0494-4a12-95d7-e3b2b3a42ef7"",
                     ""expectedControlType"": ""Vector2"",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""ActivateStonePower"",
+                    ""type"": ""Button"",
+                    ""id"": ""0e6c1aea-9e91-4f40-ae19-09ba044f2639"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -227,7 +236,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Gamepad"",
-                    ""action"": ""ActivateStonePower"",
+                    ""action"": ""AimStonePower"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -238,7 +247,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard"",
-                    ""action"": ""ActivateStonePower"",
+                    ""action"": ""AimStonePower"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -249,7 +258,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AimStonePower"",
+                    ""action"": ""MoveAimReticle"",
                     ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
@@ -260,7 +269,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AimStonePower"",
+                    ""action"": ""MoveAimReticle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -271,7 +280,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AimStonePower"",
+                    ""action"": ""MoveAimReticle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -282,7 +291,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AimStonePower"",
+                    ""action"": ""MoveAimReticle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -293,9 +302,31 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AimStonePower"",
+                    ""action"": ""MoveAimReticle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""bc6c91e3-d185-46b3-b57d-aa672c384b51"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ActivateStonePower"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""25c7acf7-6049-4f67-b587-0baed523e1f1"",
+                    ""path"": ""<Keyboard>/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ActivateStonePower"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -328,8 +359,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         // Temple
         m_Temple = asset.FindActionMap("Temple", throwIfNotFound: true);
         m_Temple_MoveCharacter = m_Temple.FindAction("MoveCharacter", throwIfNotFound: true);
-        m_Temple_ActivateStonePower = m_Temple.FindAction("ActivateStonePower", throwIfNotFound: true);
         m_Temple_AimStonePower = m_Temple.FindAction("AimStonePower", throwIfNotFound: true);
+        m_Temple_MoveAimReticle = m_Temple.FindAction("MoveAimReticle", throwIfNotFound: true);
+        m_Temple_ActivateStonePower = m_Temple.FindAction("ActivateStonePower", throwIfNotFound: true);
     }
 
     ~@InputActions()
@@ -411,8 +443,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Temple;
     private List<ITempleActions> m_TempleActionsCallbackInterfaces = new List<ITempleActions>();
     private readonly InputAction m_Temple_MoveCharacter;
-    private readonly InputAction m_Temple_ActivateStonePower;
     private readonly InputAction m_Temple_AimStonePower;
+    private readonly InputAction m_Temple_MoveAimReticle;
+    private readonly InputAction m_Temple_ActivateStonePower;
     /// <summary>
     /// Provides access to input actions defined in input action map "Temple".
     /// </summary>
@@ -429,13 +462,17 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @MoveCharacter => m_Wrapper.m_Temple_MoveCharacter;
         /// <summary>
-        /// Provides access to the underlying input action "Temple/ActivateStonePower".
-        /// </summary>
-        public InputAction @ActivateStonePower => m_Wrapper.m_Temple_ActivateStonePower;
-        /// <summary>
         /// Provides access to the underlying input action "Temple/AimStonePower".
         /// </summary>
         public InputAction @AimStonePower => m_Wrapper.m_Temple_AimStonePower;
+        /// <summary>
+        /// Provides access to the underlying input action "Temple/MoveAimReticle".
+        /// </summary>
+        public InputAction @MoveAimReticle => m_Wrapper.m_Temple_MoveAimReticle;
+        /// <summary>
+        /// Provides access to the underlying input action "Temple/ActivateStonePower".
+        /// </summary>
+        public InputAction @ActivateStonePower => m_Wrapper.m_Temple_ActivateStonePower;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -465,12 +502,15 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @MoveCharacter.started += instance.OnMoveCharacter;
             @MoveCharacter.performed += instance.OnMoveCharacter;
             @MoveCharacter.canceled += instance.OnMoveCharacter;
-            @ActivateStonePower.started += instance.OnActivateStonePower;
-            @ActivateStonePower.performed += instance.OnActivateStonePower;
-            @ActivateStonePower.canceled += instance.OnActivateStonePower;
             @AimStonePower.started += instance.OnAimStonePower;
             @AimStonePower.performed += instance.OnAimStonePower;
             @AimStonePower.canceled += instance.OnAimStonePower;
+            @MoveAimReticle.started += instance.OnMoveAimReticle;
+            @MoveAimReticle.performed += instance.OnMoveAimReticle;
+            @MoveAimReticle.canceled += instance.OnMoveAimReticle;
+            @ActivateStonePower.started += instance.OnActivateStonePower;
+            @ActivateStonePower.performed += instance.OnActivateStonePower;
+            @ActivateStonePower.canceled += instance.OnActivateStonePower;
         }
 
         /// <summary>
@@ -485,12 +525,15 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @MoveCharacter.started -= instance.OnMoveCharacter;
             @MoveCharacter.performed -= instance.OnMoveCharacter;
             @MoveCharacter.canceled -= instance.OnMoveCharacter;
-            @ActivateStonePower.started -= instance.OnActivateStonePower;
-            @ActivateStonePower.performed -= instance.OnActivateStonePower;
-            @ActivateStonePower.canceled -= instance.OnActivateStonePower;
             @AimStonePower.started -= instance.OnAimStonePower;
             @AimStonePower.performed -= instance.OnAimStonePower;
             @AimStonePower.canceled -= instance.OnAimStonePower;
+            @MoveAimReticle.started -= instance.OnMoveAimReticle;
+            @MoveAimReticle.performed -= instance.OnMoveAimReticle;
+            @MoveAimReticle.canceled -= instance.OnMoveAimReticle;
+            @ActivateStonePower.started -= instance.OnActivateStonePower;
+            @ActivateStonePower.performed -= instance.OnActivateStonePower;
+            @ActivateStonePower.canceled -= instance.OnActivateStonePower;
         }
 
         /// <summary>
@@ -565,18 +608,25 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMoveCharacter(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "ActivateStonePower" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnActivateStonePower(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "AimStonePower" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAimStonePower(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MoveAimReticle" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMoveAimReticle(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ActivateStonePower" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnActivateStonePower(InputAction.CallbackContext context);
     }
 }

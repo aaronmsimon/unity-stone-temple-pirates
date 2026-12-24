@@ -12,6 +12,7 @@ public class Player : MonoBehaviour
 
     private float moveInput;
     private Vector2 aimInput;
+    private bool aimActive;
 
     private Rigidbody rb;
 
@@ -25,8 +26,9 @@ public class Player : MonoBehaviour
 
     private void OnEnable() {
         inputReader.moveCharacterEvent += OnMove;
-        inputReader.activateStonePowerEvent += OnActivateStonePower;
         inputReader.aimStonePowerEvent += OnAimStonePower;
+        inputReader.moveAimReticleEvent += OnMoveAimReticle;
+        inputReader.activateStonePowerEvent += OnActivateStonePower;
     }
 
     private void OnDisable() {
@@ -47,19 +49,22 @@ public class Player : MonoBehaviour
         this.moveInput = moveInput;
     }
 
-    private void OnActivateStonePower(bool active) {
+    private void OnAimStonePower(bool active) {
         aimSprite.GetComponent<SpriteRenderer>().enabled = active;
+        aimActive = active;
+    }
 
-        if (active) {
-            // Ston'e own effect
+    private void OnMoveAimReticle(Vector2 aimInput) {
+        this.aimInput = aimInput;
+    }
+
+    private void OnActivateStonePower() {
+        if (aimActive) {
+            // Stone's own effect
             currentStone.Activate(this);
             // World broadcast
             stoneEventChannel.RaiseActivated(currentStone);
         }
-    }
-
-    private void OnAimStonePower(Vector2 aimInput) {
-        this.aimInput = aimInput;
     }
 
     private void Move() {
