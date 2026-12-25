@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
     [SerializeField] private StoneSO currentStone;
     [SerializeField] private StoneEventChannelSO stoneEventChannel;
     [SerializeField] private Vector3 aimStartOffset;
+    [SerializeField] private float aimDistance;
 
     private float moveInput;
     private Vector2 aimInput;
@@ -73,6 +74,6 @@ public class Player : MonoBehaviour
 
     private void Aim() {
         float zPos = transform.position.z;
-        aimSprite.transform.position = transform.position + aimStartOffset + new Vector3(aimInput.x, aimInput.y, zPos);
+        aimSprite.transform.position = transform.position + aimStartOffset + new Vector3(aimInput.x * aimDistance, aimInput.y * aimDistance, zPos);
     }
 }
