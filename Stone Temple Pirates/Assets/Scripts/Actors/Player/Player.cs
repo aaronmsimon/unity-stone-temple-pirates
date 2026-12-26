@@ -10,6 +10,7 @@ public class Player : MonoBehaviour
     [SerializeField] private StoneEventChannelSO stoneEventChannel;
     [SerializeField] private Vector3 aimStartOffset;
     [SerializeField] private float aimDistance;
+    [SerializeField] private AimController aimController;
 
     private float moveInput;
     private Vector2 aimInput;
@@ -51,7 +52,7 @@ public class Player : MonoBehaviour
     }
 
     private void OnAimStonePower(bool active) {
-        aimSprite.GetComponent<SpriteRenderer>().enabled = active;
+        aimController.SetActive(active);
         aimActive = active;
     }
 

@@ -3,6 +3,7 @@ using UnityEngine;
 public class WaterBody : MonoBehaviour, IStoneReactive
 {
     [SerializeField] private StoneEventChannelSO stoneEventChannel;
+    [SerializeField] private AimHighlight highlight;
 
     private bool aimOverlapping;
     private bool raised;
@@ -15,15 +16,17 @@ public class WaterBody : MonoBehaviour, IStoneReactive
         stoneEventChannel.stoneActivatedEvent -= OnStoneActivated;
     }
 
-    private void OnTriggerEnter2D(Collider2D collision) {
-        if (collision.CompareTag("AimMarker")) {
+    private void OnTriggerEnter(Collider other) {
+        if (other.CompareTag("AimMarker")) {
             aimOverlapping = true;
+            highlight.SetHighlighted(true);
         }
     }
 
-    private void OnTriggerExit2D(Collider2D collision) {
-        if (collision.CompareTag("AimMarker")) {
+    private void OnTriggerExit(Collider other) {
+        if (other.CompareTag("AimMarker")) {
             aimOverlapping = false;
+            highlight.SetHighlighted(false);
         }
     }
 
