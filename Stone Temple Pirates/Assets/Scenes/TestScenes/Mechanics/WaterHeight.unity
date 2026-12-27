@@ -548,8 +548,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1079442238}
-  - component: {fileID: 1079442239}
   - component: {fileID: 1079442240}
+  - component: {fileID: 1079442239}
   m_Layer: 0
   m_Name: Water
   m_TagString: Untagged
@@ -587,6 +587,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaterBody
   stoneEventChannel: {fileID: 11400000, guid: 8046d2121b107d942b39e6ce4424417c, type: 2}
   highlight: {fileID: 842878867}
+  heightChange: 4
+  startingRaised: 1
+  animationTime: 1
 --- !u!65 &1079442240
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -881,7 +884,7 @@ MonoBehaviour:
   currentStone: {fileID: 11400000, guid: e4c1b1d9af6953144a2ae29a5c530160, type: 2}
   stoneEventChannel: {fileID: 11400000, guid: 8046d2121b107d942b39e6ce4424417c, type: 2}
   aimStartOffset: {x: 0, y: 0, z: -0.5}
-  aimDistance: 5
+  aimDistance: 6
   aimController: {fileID: 1020220556}
 --- !u!1 &1256092213
 GameObject:
