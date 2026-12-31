@@ -12,6 +12,8 @@ namespace STP.Input
         public event UnityAction<bool> aimStonePowerEvent;
         public event UnityAction<Vector2> moveAimReticleEvent;
         public event UnityAction activateStonePowerEvent;
+        public event UnityAction jumpEvent;
+        public event UnityAction jumpCancelledEvent;
 
         private InputActions inputActions;
 
@@ -61,6 +63,14 @@ namespace STP.Input
         {
             if (context.phase == InputActionPhase.Performed)
                 activateStonePowerEvent?.Invoke();
+        }
+
+        public void OnJump(InputAction.CallbackContext context)
+        {
+            if (context.phase == InputActionPhase.Started)
+                jumpEvent?.Invoke();
+            if (context.phase == InputActionPhase.Canceled)
+                jumpCancelledEvent?.Invoke();
         }
 
         // Enable/Disable

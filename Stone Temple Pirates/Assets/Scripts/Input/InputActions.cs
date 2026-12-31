@@ -127,6 +127,15 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Jump"",
+                    ""type"": ""Button"",
+                    ""id"": ""85eeb632-c8d4-4ef5-85f6-5a0e7940f06a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -268,7 +277,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/rightStick/up"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""MoveAimReticle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -279,7 +288,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/rightStick/down"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""MoveAimReticle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -290,7 +299,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/rightStick/left"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""MoveAimReticle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -301,7 +310,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/rightStick/right"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""MoveAimReticle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -312,7 +321,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/rightTrigger"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""ActivateStonePower"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -323,8 +332,30 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""path"": ""<Keyboard>/x"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Keyboard"",
                     ""action"": ""ActivateStonePower"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2af54f57-d5ea-4a9e-8dec-b9a36c8966f1"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Jump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e5307818-55aa-46f2-934c-c83ba3a9559d"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""Jump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -362,6 +393,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         m_Temple_AimStonePower = m_Temple.FindAction("AimStonePower", throwIfNotFound: true);
         m_Temple_MoveAimReticle = m_Temple.FindAction("MoveAimReticle", throwIfNotFound: true);
         m_Temple_ActivateStonePower = m_Temple.FindAction("ActivateStonePower", throwIfNotFound: true);
+        m_Temple_Jump = m_Temple.FindAction("Jump", throwIfNotFound: true);
     }
 
     ~@InputActions()
@@ -446,6 +478,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Temple_AimStonePower;
     private readonly InputAction m_Temple_MoveAimReticle;
     private readonly InputAction m_Temple_ActivateStonePower;
+    private readonly InputAction m_Temple_Jump;
     /// <summary>
     /// Provides access to input actions defined in input action map "Temple".
     /// </summary>
@@ -473,6 +506,10 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Temple/ActivateStonePower".
         /// </summary>
         public InputAction @ActivateStonePower => m_Wrapper.m_Temple_ActivateStonePower;
+        /// <summary>
+        /// Provides access to the underlying input action "Temple/Jump".
+        /// </summary>
+        public InputAction @Jump => m_Wrapper.m_Temple_Jump;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -511,6 +548,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @ActivateStonePower.started += instance.OnActivateStonePower;
             @ActivateStonePower.performed += instance.OnActivateStonePower;
             @ActivateStonePower.canceled += instance.OnActivateStonePower;
+            @Jump.started += instance.OnJump;
+            @Jump.performed += instance.OnJump;
+            @Jump.canceled += instance.OnJump;
         }
 
         /// <summary>
@@ -534,6 +574,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @ActivateStonePower.started -= instance.OnActivateStonePower;
             @ActivateStonePower.performed -= instance.OnActivateStonePower;
             @ActivateStonePower.canceled -= instance.OnActivateStonePower;
+            @Jump.started -= instance.OnJump;
+            @Jump.performed -= instance.OnJump;
+            @Jump.canceled -= instance.OnJump;
         }
 
         /// <summary>
@@ -628,5 +671,12 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnActivateStonePower(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnJump(InputAction.CallbackContext context);
     }
 }
